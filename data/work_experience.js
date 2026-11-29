@@ -3,8 +3,8 @@ export default [
     period: "09/2022 – today",
     title: "Software Developer",
     task:
-      "Developing the new web frontend for the business integration platform TRANSCONNECT®",
-    location: "SQL Projekt AG, Dresden, Germany",
+      "Developing the web-based business integration platform TRANSCONNECT.flow",
+    location: "TRANSCONNECT GmbH, Dresden, Germany",
   },
   {
     period: "10/2020 – 08/2022",
