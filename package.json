@@ -5,6 +5,8 @@
     "deploy": "parcel build index.html --dist-dir /home/jvlian/html/catoni.dev"
   },
   "dependencies": {
+    "@fontsource/raleway": "^5.3.0",
+    "@fontsource/roboto": "^5.3.0",
     "@fortawesome/fontawesome-free": "^7.3.1",
     "vue": "^3.5.46"
   },
