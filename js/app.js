@@ -66,21 +66,23 @@ const app = createApp({
 // Same order as the section background colors in style.css (they repeat every three sections).
 const SECTION_COLORS = ["blue", "violet", "red"];
 
-// Highlights the h1 in the color of the section currently in view.
+// Highlights the h1 in the color of the section currently being read.
+// A reading line moves through the viewport as you scroll: at the top of the page it sits at the
+// top of the screen, at the bottom of the page at the bottom of the screen. The highlighted section
+// is the one the line is in, so the first and last sections are always reached, even on tall screens
+// where the page barely scrolls.
 const updateH1Background = () => {
   const sections = document.querySelectorAll("main > section");
   if (sections.length === 0) return;
 
-  const scrolledToBottom = window.innerHeight + window.scrollY >= document.body.scrollHeight - 2;
+  const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = maxScroll > 0 ? Math.min(window.scrollY / maxScroll, 1) : 0;
+  const readingLine = window.innerHeight * progress;
+
   let current = 0;
-  if (scrolledToBottom) {
-    // The last section may be too short to ever reach the middle of the screen.
-    current = sections.length - 1;
-  } else {
-    sections.forEach((section, index) => {
-      if (section.getBoundingClientRect().top <= window.innerHeight / 2) current = index;
-    });
-  }
+  sections.forEach((section, index) => {
+    if (section.getBoundingClientRect().top <= readingLine) current = index;
+  });
   app.h1Background = SECTION_COLORS[current % SECTION_COLORS.length];
 };
 
