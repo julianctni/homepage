@@ -63,17 +63,29 @@ const app = createApp({
     window.addEventListener("hashchange", openFromHash);
   }
 }).mount("#app");
-window.onload = () => removeNoPreloadTransitionClasses();
-window.onscroll = () => {
-  const scrollHeight = document.body.scrollHeight - window.innerHeight;
-  const currentScrollPosition = window.scrollY;
-  const scrollProgress = currentScrollPosition / scrollHeight;
-  console.log(scrollProgress);
-  if (scrollProgress < 1/3) {
-    app.h1Background = "blue";
-  } else if (scrollProgress >= 1/3 && scrollProgress < 2/3) {
-    app.h1Background = "violet";
+// Same order as the section background colors in style.css (they repeat every three sections).
+const SECTION_COLORS = ["blue", "violet", "red"];
+
+// Highlights the h1 in the color of the section currently in view.
+const updateH1Background = () => {
+  const sections = document.querySelectorAll("main > section");
+  if (sections.length === 0) return;
+
+  const scrolledToBottom = window.innerHeight + window.scrollY >= document.body.scrollHeight - 2;
+  let current = 0;
+  if (scrolledToBottom) {
+    // The last section may be too short to ever reach the middle of the screen.
+    current = sections.length - 1;
   } else {
-    app.h1Background = "red";
+    sections.forEach((section, index) => {
+      if (section.getBoundingClientRect().top <= window.innerHeight / 2) current = index;
+    });
   }
+  app.h1Background = SECTION_COLORS[current % SECTION_COLORS.length];
 };
+
+window.onload = () => {
+  removeNoPreloadTransitionClasses();
+  updateH1Background();
+};
+window.onscroll = updateH1Background;
