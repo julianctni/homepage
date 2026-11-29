@@ -1,0 +1,41 @@
+name: Deploy
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch: # allows starting a deploy manually from the Actions tab
+
+# Never run two deploys at the same time; a newer push waits for the running one.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      # Directory on the Uberspace that the web server serves for catoni.dev.
+      TARGET_DIR: /home/jvlian/html/catoni.dev
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run build
+
+      - name: Set up SSH
+        run: |
+          install -m 700 -d ~/.ssh
+          echo "${{ secrets.UBERSPACE_SSH_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          echo "${{ secrets.UBERSPACE_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+
+      - name: Upload site
+        run: |
+          rsync -rlvz --delete --checksum dist/ \
+            "${{ secrets.UBERSPACE_USER }}@${{ secrets.UBERSPACE_HOST }}:$TARGET_DIR/"
