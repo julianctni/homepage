@@ -16,6 +16,7 @@ const app = createApp({
       education,
       workExperience,
       projects,
+      showProjects: false,
       h1Background: "blue"
     };
   },

@@ -44,9 +44,6 @@
             <img class="icon" src="./node_modules/@fortawesome/fontawesome-free/svgs/brands/linkedin.svg"
               alt="LinkedIn icon" />
           </a>
-          <a target="_blank" href="https://www.xing.com/profile/Julian_Catoni/cv">
-            <img class="icon" src="./node_modules/@fortawesome/fontawesome-free/svgs/brands/xing.svg" alt="XING icon" />
-          </a>
         </div>
       </div>
     </aside>
@@ -71,7 +68,7 @@
         </div>
       </section>
 
-      <section>
+      <section v-if="showProjects">
         <h2>Projects</h2>
         <div v-for="item in projects">
           <h3>
