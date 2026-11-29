@@ -5,6 +5,10 @@ on:
     branches: [master]
   workflow_dispatch: # allows starting a deploy manually from the Actions tab
 
+# The workflow only needs to read the repository; deploying uses the SSH key, not the GitHub token.
+permissions:
+  contents: read
+
 # Never run two deploys at the same time; a newer push waits for the running one.
 concurrency:
   group: deploy
